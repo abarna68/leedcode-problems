@@ -4,7 +4,7 @@ class Solution {
         int maxProfit = 0;
 
         for (int i=0;i<prices.length;i++) {
-            min = Math.min(prices[i], min);
+            min = Math.min(min,prices[i]);
             maxProfit = Math.max(maxProfit, prices[i] - min);
         }
         return maxProfit;
