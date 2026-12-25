@@ -1,11 +1,13 @@
 class Solution {
     public char findTheDifference(String s, String t) {
         for(int i=0;i<s.length();i++){
-            int j=t.indexOf(s.charAt(i));
-            if(j!=-1){
-                t=t.substring(0,j)+t.substring(j+1);
+           for(int j=0;j<t.length();j++){
+            if(s.charAt(i)==t.charAt(j)){
+               t=t.replaceFirst(String.valueOf(t.charAt(j)),"");
+               break;
             }
+           }
         }
-            return t.charAt(0);
+        return t.charAt(0);
     }
 }
